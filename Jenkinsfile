@@ -3,6 +3,12 @@ pipeline {
 
     stages {
 
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/Trinadh345/devops-cicd-project.git'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t devops-app .'
